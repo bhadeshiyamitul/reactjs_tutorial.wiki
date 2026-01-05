@@ -69,11 +69,11 @@ import { NavLink } from 'react-router-dom';
 
 ---
 
-## Passing and Accessing State During Navigation
+## Passing and Accessing State During Navigation with Params
 
-React Router v7 allows you to **pass state while navigating** and access it in the destination component.
+React Router v7 allows you to **pass state and URL parameters** while navigating and access them in the destination component.
 
-### Navigate with State
+### Navigate with Params and State
 ```jsx
 import { useNavigate } from 'react-router-dom';
 
@@ -92,48 +92,38 @@ function ProductList() {
 }
 ```
 
-### Access State in Target Component
+- URL parameter: `/product/:id`
+- State: `{ product }` passed to destination
+
+### Route Definition
 ```jsx
-import { useLocation } from 'react-router-dom';
+{ path: '/product/:id', element: <ProductDetail /> }
+```
+
+### Access Params and State in Target Component
+```jsx
+import { useParams, useLocation } from 'react-router-dom';
 
 function ProductDetail() {
+  const { id } = useParams();
   const location = useLocation();
   const { product } = location.state || {};
 
   return (
     <div>
-      <h2>Product Name: {product?.name}</h2>
-      <p>Product ID: {product?.id}</p>
+      <h2>Product ID: {id}</h2>
+      <h3>Product Name: {product?.name}</h3>
     </div>
   );
 }
 ```
 
-- `navigate` second argument `{ state: { ... } }` passes custom state.
-- `useLocation()` retrieves the state in the destination component.
+- `useParams()` retrieves dynamic URL segments.
+- `useLocation()` retrieves the state object passed via `navigate()`.
 
 ---
 
-## Dynamic Routing with URL Parameters
-
-### Route Definition
-```jsx
-{ path: '/users/:id', element: <User /> }
-```
-
-### Access Params with `useParams`
-```jsx
-import { useParams } from 'react-router-dom';
-
-function User() {
-  const { id } = useParams();
-  return <h2>User ID: {id}</h2>;
-}
-```
-
----
-
-## Programmatic Navigation with `useNavigate`
+## Programmatic Navigation with `useNavigate` and State
 
 ```jsx
 import { useNavigate } from 'react-router-dom';
@@ -142,26 +132,24 @@ function Login() {
   const navigate = useNavigate();
 
   const handleLogin = () => {
-    navigate('/dashboard', { state: { loggedIn: true } });
+    navigate('/dashboard', { state: { loggedIn: true, user: 'John' } });
   };
 
   return <button onClick={handleLogin}>Login</button>;
 }
-```
-
-- The `state` object can pass any data needed for the target route.
-
-### Access the state in Dashboard
-```jsx
-import { useLocation } from 'react-router-dom';
 
 function Dashboard() {
   const location = useLocation();
-  const { loggedIn } = location.state || {};
+  const { loggedIn, user } = location.state || {};
 
-  return <h2>{loggedIn ? 'Welcome back!' : 'Please log in'}</h2>;
+  return (
+    <h2>{loggedIn ? `Welcome back, ${user}!` : 'Please log in'}</h2>
+  );
 }
 ```
+
+- Combine **params and state** to pass dynamic info.
+- Always handle undefined state using `|| {}`.
 
 ---
 
@@ -202,9 +190,7 @@ const router = createBrowserRouter([
 Load data before rendering a route.
 
 ```jsx
-export const userLoader = async () => {
-  return fetch('/api/user');
-};
+export const userLoader = async () => fetch('/api/user');
 
 { path: '/user', element: <User />, loader: userLoader }
 ```
@@ -212,7 +198,6 @@ export const userLoader = async () => {
 Access loader data:
 ```jsx
 import { useLoaderData } from 'react-router-dom';
-
 const data = useLoaderData();
 ```
 
@@ -236,5 +221,5 @@ export const loginAction = async ({ request }) => {
 - Mixing v6 `<Routes>` with v7 data routers
 - Forgetting `Outlet` in layouts
 - Using `<a>` instead of `<Link>`
-- Not handling `state` when navigating (may be undefined)
+- Not handling `state` or `params` properly when navigating (may be undefined)
 
