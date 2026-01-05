@@ -5,7 +5,6 @@ This course is designed to help you learn **ReactJS** from the ground up. In thi
 
 ---
 
-## What You Will Learn in This Course
 1. Introduction to ReactJS
 > - What is ReactJS?
 > - Why React is popular
