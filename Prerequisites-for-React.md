@@ -72,14 +72,3 @@ React is used to build user interfaces, so basic knowledge of HTML and CSS is re
 - Responsive design fundamentals
 
 React JSX looks similar to HTML, so familiarity with HTML makes JSX easier to understand.
-
----
-
-## Summary
-To start learning ReactJS smoothly, make sure you:
-- Understand JavaScript fundamentals
-- Are comfortable with ES6+ syntax
-- Know basic HTML and CSS
-
-> ✅ Strong JavaScript fundamentals will make React much easier to learn and master.
-
