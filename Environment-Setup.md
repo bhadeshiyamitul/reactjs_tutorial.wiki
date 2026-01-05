@@ -108,3 +108,28 @@ my-react-app/
 #### `package.json`
 - Project metadata
 - Scripts and dependencies
+
+---
+
+## Environment Naming and Best Practices
+
+- **Project Folder Name**: Use meaningful, lowercase names with hyphens (`my-react-app`) for clarity
+- **Component Naming**: Use **PascalCase** for React components (`Header.jsx`, `App.jsx`)
+- **File Naming**:
+  - `src/components/` → For all reusable components
+  - `src/pages/` → For page-level components or views
+  - `src/assets/` → Images, icons, fonts
+- **Environment Variables**:
+  - Create a `.env` file in the project root
+  - Prefix variables with `VITE_` for access in React code
+  - Example:
+    ```env
+    VITE_API_URL=https://api.example.com
+    ```
+- **Scripts**:
+  - `npm run dev` → Start development server
+  - `npm run build` → Build production version
+  - `npm run preview` → Preview production build
+
+Following these naming conventions and environment setup ensures a clean, maintainable React project.
+
