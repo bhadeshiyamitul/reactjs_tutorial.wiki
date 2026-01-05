@@ -90,6 +90,5 @@ This course is designed to help you learn **ReactJS** from the ground up. In thi
 
 16. useImperativeHandle Hook
 
-17. useMemo Hook
+17. useMemo and useCallback  Hook
 
-18. useCallback Hook
