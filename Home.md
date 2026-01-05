@@ -81,3 +81,15 @@ This course is designed to help you learn **ReactJS** from the ground up. In thi
 > - CSS files in React
 > - Class-based styling
 > - Conditional styling
+
+13. useContext Hook
+
+14. useReducer Hook
+
+15. userLayoutEffect Hook
+
+16. useImperativeHandle Hook
+
+17. useMeno Hook
+
+18. useCallback Hook
