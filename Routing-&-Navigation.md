@@ -69,6 +69,51 @@ import { NavLink } from 'react-router-dom';
 
 ---
 
+## Passing and Accessing State During Navigation
+
+React Router v7 allows you to **pass state while navigating** and access it in the destination component.
+
+### Navigate with State
+```jsx
+import { useNavigate } from 'react-router-dom';
+
+function ProductList() {
+  const navigate = useNavigate();
+
+  const goToProduct = (product) => {
+    navigate(`/product/${product.id}`, { state: { product } });
+  };
+
+  return (
+    <button onClick={() => goToProduct({ id: 1, name: 'Laptop' })}>
+      View Product
+    </button>
+  );
+}
+```
+
+### Access State in Target Component
+```jsx
+import { useLocation } from 'react-router-dom';
+
+function ProductDetail() {
+  const location = useLocation();
+  const { product } = location.state || {};
+
+  return (
+    <div>
+      <h2>Product Name: {product?.name}</h2>
+      <p>Product ID: {product?.id}</p>
+    </div>
+  );
+}
+```
+
+- `navigate` second argument `{ state: { ... } }` passes custom state.
+- `useLocation()` retrieves the state in the destination component.
+
+---
+
 ## Dynamic Routing with URL Parameters
 
 ### Route Definition
@@ -97,10 +142,24 @@ function Login() {
   const navigate = useNavigate();
 
   const handleLogin = () => {
-    navigate('/dashboard');
+    navigate('/dashboard', { state: { loggedIn: true } });
   };
 
   return <button onClick={handleLogin}>Login</button>;
+}
+```
+
+- The `state` object can pass any data needed for the target route.
+
+### Access the state in Dashboard
+```jsx
+import { useLocation } from 'react-router-dom';
+
+function Dashboard() {
+  const location = useLocation();
+  const { loggedIn } = location.state || {};
+
+  return <h2>{loggedIn ? 'Welcome back!' : 'Please log in'}</h2>;
 }
 ```
 
@@ -177,3 +236,5 @@ export const loginAction = async ({ request }) => {
 - Mixing v6 `<Routes>` with v7 data routers
 - Forgetting `Outlet` in layouts
 - Using `<a>` instead of `<Link>`
+- Not handling `state` when navigating (may be undefined)
+
